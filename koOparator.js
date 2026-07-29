@@ -1,14 +1,40 @@
-import { KOOP } from "./koop.js";
-import { ID_KOOP } from "../ID/IDkoop.js";
-import { ID_NEUTRAL } from "../ID/IDneutral.js";
-import { ID_POOK } from "../ID/IDpook.js";
+export const KOOP = {
 
-export function IDselector(respo){
-  if(respo === "ANKER") return ID_NEUTRAL;
+    core(respo){
+        return {
+            mode: "koop",
+            behavior: this.behavior(respo),
+            narrative: this.story(respo)
+        };
+    },
 
-  if(["RUN8","TMP","3hit90"].includes(respo)) return ID_KOOP;
+    behavior(respo){
+        const MAP = {
+            RUN8: "kooperativ",
+            TMP: "stabilisierend",
+            "3hit90": "reaktiv",
+            dir: "ausrichtend",
+            WpiR: "modulierend",
+            MXU: "matrix‑orientiert",
+            CLONE: "duplizierend",
+            FAIL: "kritisch",
+            "9vec3tor": "vektor‑basiert"
+        };
+        return MAP[respo] || "neutral";
+    },
 
-  if(["CLONE","FAIL","9vec3tor"].includes(respo)) return ID_POOK;
-
-  return ID_NEUTRAL;
-}
+    story(respo){
+        const MAP = {
+            RUN8: "KOOP erkennt Laufzeit‑Kooperation.",
+            TMP: "KOOP stabilisiert TMP‑Cache.",
+            "3hit90": "KOOP reagiert auf Dreifach‑Impuls.",
+            dir: "KOOP richtet Systemvektor aus.",
+            WpiR: "KOOP moduliert W‑PIR‑Signal.",
+            MXU: "KOOP optimiert Matrix‑Unit.",
+            CLONE: "KOOP erkennt Duplikationspfad.",
+            FAIL: "KOOP meldet kritischen Zustand.",
+            "9vec3tor": "KOOP analysiert 9×3‑Vektor."
+        };
+        return MAP[respo] || "KOOP: unbekannter Impuls.";
+    }
+};
