@@ -1,16 +1,37 @@
-<pre id="koop"></pre>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>KOOP – koOparator · iki1uc</title>
+
+<style>
+body { background:#000; color:#0f0; font-family:monospace; padding:40px; }
+pre { background:#111; padding:20px; border-left:3px solid #6cf; }
+h1 { color:#6cf; }
+</style>
 
 <script type="module">
-  import { koOparator } from "./koOparator.js";
+import { KOOP } from "./koOparator.js";
 
-  const RESPOS = ["RUN8","TMP","3hit90","dir","WpiR","MXU","CLONE","FAIL","9vec3tor"];
+const RESPOS = ["RUN8","TMP","3hit90","dir","WpiR","MXU","CLONE","FAIL","9vec3tor"];
 
-  let out = "KOOP :: koOparator\n-------------------------\n";
+let out = "KOOP :: koOparator\n-------------------------\n";
 
-  RESPOS.forEach(r => {
-    const v = koOparator(r);
-    out += `${r.padEnd(10)} → ${v.mode} / ${v.behavior}\n`;
-  });
+RESPOS.forEach(r => {
+    const v = KOOP.core(r);
+    out += `${r.padEnd(10)} → ${v.behavior} | ${v.narrative}\n`;
+});
 
-  document.getElementById("koop").textContent = out;
+document.getElementById("koop").textContent = out;
 </script>
+
+</head>
+
+<body>
+
+<h1>KOOP – koOparator · iki1uc</h1>
+
+<pre id="koop"></pre>
+
+</body>
+</html>
